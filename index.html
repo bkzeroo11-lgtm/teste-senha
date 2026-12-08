@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB - Treino de Login - SÓ PRA ESTUDAR</title>
+<style>
+body{background:#0A0A0A;color:#fff;font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px}
+.box{background:#1a1a1a;padding:30px;border-radius:16px;width:100%;max-width:360px;border:1px solid #C9A961}
+h1{font-size:22px;text-align:center;color:#C9A961}
+input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#000;color:#fff;box-sizing:border-box}
+button{width:100%;padding:14px;background:#C9A961;border:0;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}
+#msg{margin-top:14px;text-align:center;font-size:14px;min-height:20px}
+.dica{background:#222;padding:14px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:16px;color:#aaa}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🔒 LAB DE LOGIN</h1>
+  <p style="text-align:center;font-size:13px;color:#888">Site fake só pra treinar. Não use senha real aqui.</p>
+  <input id="user" placeholder="Usuário">
+  <input id="pass" type="password" placeholder="Senha">
+  <button onclick="testar()">Entrar</button>
+  <div id="msg"></div>
+  <div class="dica">
+    <b>Desafio 1:</b> Tenta adivinhar a senha. Dica: é a senha mais usada do mundo.<br><br>
+    <b>Desafio 2:</b> Abre o código fonte da página e procura onde a senha está escondida.<br><br>
+    <b>Desafio 3:</b> Tenta entrar 20x errado. O site te bloqueia? Deveria, mas não bloqueia.
+  </div>
+</div>
+
+<script>
+// LAB VULNERÁVEL DE PROPÓSITO - NÃO USE ISSO EM SITE REAL
+// Falha 1: senha fraca
+// Falha 2: senha exposta no código do front-end
+// Falha 3: sem limite de tentativas
+
+const USUARIO_CORRETO = "admin";
+const SENHA_CORRETA = "123456"; // <-- tá aqui, visível pra qualquer um que abrir o código fonte
+
+let tentativas = 0;
+
+function testar(){
+  const u = document.getElementById('user').value;
+  const p = document.getElementById('pass').value;
+  const msg = document.getElementById('msg');
+  tentativas++;
+
+  if(u === USUARIO_CORRETO && p === SENHA_CORRETA){
+    msg.style.color = "#25D366";
+    msg.textContent = "✅ Entrou! Tentativas: " + tentativas + " - Agora pensa: como corrigir isso?";
+  } else {
+    msg.style.color = "#ff4444";
+    msg.textContent = "❌ Errado. Tentativa " + tentativas + " - O site não te bloqueou, né?";
+  }
+}
+</script>
+</body>
+</html>
